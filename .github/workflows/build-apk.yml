@@ -37,9 +37,11 @@ jobs:
             -storepass "$password" -keypass "$password" -alias luckytool-fork \
             -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=maotsuai LuckyTool Fork'
           mkdir -p keystore
+          # The upstream rules reference a local dictionary, and name obfuscation is disabled.
+          touch keystore/proguard-custom.txt
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=luckytool-fork\nkeyPassword=%s\n' \
             "$store" "$password" "$password" > keystore/keystore.properties
-          bash gradlew --info --no-daemon :app:assembleRelease
+          bash gradlew --console=plain --stacktrace --no-daemon :app:assembleRelease
 
           shopt -s nullglob
           apks=(app/build/outputs/apk/release/*.apk)

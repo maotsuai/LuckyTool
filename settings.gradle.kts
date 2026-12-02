@@ -9,13 +9,17 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
+        maven("https://raw.githubusercontent.com/HighCapable/maven-repository/main/repository/releases") {
+            content { includeGroupByRegex("com\\.highcapable(\\..*)?") }
+        }
         mavenCentral()
         gradlePluginPortal()
-        maven("https://jitpack.io")
-        maven("https://api.xposed.info")
-        // 详情请前往：https://github.com/HighCapable/maven-repository
-        // 中国大陆用户请将下方的 "raw.githubusercontent.com" 修改为 "raw.gitmirror.com"
-        maven("https://raw.githubusercontent.com/HighCapable/maven-repository/main/repository/releases")
+        maven("https://jitpack.io") {
+            content { includeGroupByRegex("com\\.github\\..*") }
+        }
+        maven("https://api.xposed.info") {
+            content { includeGroup("de.robv.android.xposed") }
+        }
     }
 }
 
@@ -53,11 +57,15 @@ dependencyResolutionManagement {
         }
         google()
         mavenCentral()
-        maven("https://jitpack.io")
-        maven("https://api.xposed.info")
-        // 详情请前往：https://github.com/HighCapable/maven-repository
-        // 中国大陆用户请将下方的 "raw.githubusercontent.com" 修改为 "raw.gitmirror.com"
-        maven("https://raw.githubusercontent.com/HighCapable/maven-repository/main/repository/releases")
+        maven("https://raw.githubusercontent.com/HighCapable/maven-repository/main/repository/releases") {
+            content { includeGroupByRegex("com\\.highcapable(\\..*)?") }
+        }
+        maven("https://jitpack.io") {
+            content { includeGroupByRegex("com\\.github\\..*") }
+        }
+        maven("https://api.xposed.info") {
+            content { includeGroup("de.robv.android.xposed") }
+        }
     }
 }
 

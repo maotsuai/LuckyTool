@@ -39,7 +39,7 @@ jobs:
           mkdir -p keystore
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=luckytool-fork\nkeyPassword=%s\n' \
             "$store" "$password" "$password" > keystore/keystore.properties
-          bash gradlew --no-daemon :app:assembleRelease
+          bash gradlew --info --no-daemon :app:assembleRelease
 
           shopt -s nullglob
           apks=(app/build/outputs/apk/release/*.apk)
